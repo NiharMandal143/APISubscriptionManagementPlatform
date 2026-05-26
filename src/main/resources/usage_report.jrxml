@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<jasperReport
+        xmlns="http://jasperreports.sourceforge.net/jasperreports"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://jasperreports.sourceforge.net/jasperreports
+        http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+        name="ApiUsageReport"
+        pageWidth="595"
+        pageHeight="842"
+        columnWidth="555"
+        leftMargin="20"
+        rightMargin="20"
+        topMargin="20"
+        bottomMargin="20"
+        uuid="dbbe9659-1e35-4654-8c6f-bd1a2e34289a">
+
+    <!-- PARAMETERS -->
+    <parameter name="ReportTitle" class="java.lang.String"/>
+
+    <!-- FIELDS -->
+    <field name="User Key" class="java.lang.String"/>
+    <field name="Subscribed Pack" class="java.lang.String"/>
+    <field name="Pack Price" class="java.math.BigDecimal"/>
+    <field name="Rate Per Call" class="java.math.BigDecimal"/>
+    <field name="Total Calls Made" class="java.lang.Long"/>
+    <field name="Calculated Usage Cost" class="java.math.BigDecimal"/>
+
+    <!-- TITLE -->
+    <title>
+        <band height="50">
+
+            <textField>
+                <reportElement
+                        x="0"
+                        y="10"
+                        width="555"
+                        height="30"
+                        uuid="e0a4ad6a-93be-4971-92b0-0b6163b27b9c"/>
+
+                <textElement textAlignment="Center">
+                    <font size="18" isBold="true"/>
+                </textElement>
+
+                <textFieldExpression><![CDATA[$P{ReportTitle}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </title>
+
+    <!-- COLUMN HEADERS -->
+    <columnHeader>
+        <band height="25">
+
+            <!-- USER KEY -->
+            <staticText>
+                <reportElement
+                        x="0"
+                        y="0"
+                        width="120"
+                        height="20"
+                        uuid="bc289b43-4e3a-4422-9907-8e6f1f32a76b"/>
+
+                <textElement>
+                    <font isBold="true"/>
+                </textElement>
+
+                <text><![CDATA[User Key]]></text>
+            </staticText>
+
+            <!-- SUBSCRIBED PACK -->
+            <staticText>
+                <reportElement
+                        x="120"
+                        y="0"
+                        width="90"
+                        height="20"
+                        uuid="ab389b43-4e3a-4422-9907-8e6f1f32a76c"/>
+
+                <textElement>
+                    <font isBold="true"/>
+                </textElement>
+
+                <text><![CDATA[Subscribed Pack]]></text>
+            </staticText>
+
+            <!-- PACK PRICE -->
+            <staticText>
+                <reportElement
+                        x="210"
+                        y="0"
+                        width="70"
+                        height="20"
+                        uuid="cb489b43-4e3a-4422-9907-8e6f1f32a76d"/>
+
+                <textElement textAlignment="Right">
+                    <font isBold="true"/>
+                </textElement>
+
+                <text><![CDATA[Pack Price]]></text>
+            </staticText>
+
+            <!-- RATE PER CALL -->
+            <staticText>
+                <reportElement
+                        x="280"
+                        y="0"
+                        width="80"
+                        height="20"
+                        uuid="db589b43-4e3a-4422-9907-8e6f1f32a76e"/>
+
+                <textElement textAlignment="Right">
+                    <font isBold="true"/>
+                </textElement>
+
+                <text><![CDATA[Rate/Call]]></text>
+            </staticText>
+
+            <!-- TOTAL CALLS -->
+            <staticText>
+                <reportElement
+                        x="360"
+                        y="0"
+                        width="80"
+                        height="20"
+                        uuid="eb689b43-4e3a-4422-9907-8e6f1f32a76f"/>
+
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+
+                <text><![CDATA[Total Calls]]></text>
+            </staticText>
+
+            <!-- USAGE COST -->
+            <staticText>
+                <reportElement
+                        x="440"
+                        y="0"
+                        width="115"
+                        height="20"
+                        uuid="fb789b43-4e3a-4422-9907-8e6f1f32a76f"/>
+
+                <textElement textAlignment="Right">
+                    <font isBold="true"/>
+                </textElement>
+
+                <text><![CDATA[Usage Cost]]></text>
+            </staticText>
+
+        </band>
+    </columnHeader>
+
+    <!-- DETAIL SECTION -->
+    <detail>
+        <band height="25">
+
+            <!-- USER KEY -->
+            <textField>
+                <reportElement
+                        x="0"
+                        y="0"
+                        width="120"
+                        height="20"
+                        uuid="a7f8b9ee-3482-4113-9112-2d1d4d38c6bf"/>
+
+                <textFieldExpression><![CDATA[$F{User Key}]]></textFieldExpression>
+            </textField>
+
+            <!-- SUBSCRIBED PACK -->
+            <textField>
+                <reportElement
+                        x="120"
+                        y="0"
+                        width="90"
+                        height="20"
+                        uuid="b19c8f8b-2045-4203-bc85-9831d10dd0a6"/>
+
+                <textFieldExpression><![CDATA[$F{Subscribed Pack}]]></textFieldExpression>
+            </textField>
+
+            <!-- PACK PRICE -->
+            <textField pattern="$#,##0.00">
+                <reportElement
+                        x="210"
+                        y="0"
+                        width="70"
+                        height="20"
+                        uuid="3d8e57ee-001a-4712-ba15-1a806934bd48"/>
+
+                <textElement textAlignment="Right"/>
+
+                <textFieldExpression><![CDATA[$F{Pack Price}]]></textFieldExpression>
+            </textField>
+
+            <!-- RATE PER CALL -->
+            <textField pattern="$#,##0.0000">
+                <reportElement
+                        x="280"
+                        y="0"
+                        width="80"
+                        height="20"
+                        uuid="4b8896ef-7b7e-409b-bd5e-384fc0c6d708"/>
+
+                <textElement textAlignment="Right"/>
+
+                <textFieldExpression><![CDATA[$F{Rate Per Call}]]></textFieldExpression>
+            </textField>
+
+            <!-- TOTAL CALLS -->
+            <textField>
+                <reportElement
+                        x="360"
+                        y="0"
+                        width="80"
+                        height="20"
+                        uuid="c2bb92bb-cecc-411a-8ce8-74070a86bfbe"/>
+
+                <textElement textAlignment="Center"/>
+
+                <textFieldExpression><![CDATA[$F{Total Calls Made}]]></textFieldExpression>
+            </textField>
+
+            <!-- CALCULATED USAGE COST -->
+            <textField pattern="$#,##0.00">
+                <reportElement
+                        x="440"
+                        y="0"
+                        width="115"
+                        height="20"
+                        uuid="b2ff28ef-e223-49aa-8521-b384ff8faeb8"/>
+
+                <textElement textAlignment="Right"/>
+
+                <textFieldExpression><![CDATA[$F{Calculated Usage Cost}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+</jasperReport>
